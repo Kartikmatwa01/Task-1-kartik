@@ -1,5 +1,6 @@
 """Local HTTP server that connects the chatbot web UI to chatbot.py."""
 import json
+import os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
@@ -7,8 +8,8 @@ from urllib.parse import urlparse
 from chatbot import get_response
 
 BASE_DIR = Path(__file__).resolve().parent
-HOST = "127.0.0.1"
-PORT = 8000
+HOST = os.environ.get("CHATBOT_HOST", "127.0.0.1")
+PORT = int(os.environ.get("PORT", "8000"))
 MAX_BODY_BYTES = 10_000
 
 
