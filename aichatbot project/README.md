@@ -1,126 +1,81 @@
-# 🤖 DecodeLabs AI Chatbot
+# DecodeLabs AI Chatbot
 
-A beginner-friendly, rule-based AI chatbot built in Python that responds to user input using if-else logic. This project demonstrates foundational AI concepts through explicit, hand-crafted decision-making — no machine learning required.
+A beginner-friendly rule-based chatbot with one Python response engine shared by the terminal application and browser interface. The web interface communicates with the Python backend over a local HTTP endpoint.
 
----
+## Features
 
-## 📌 Project Overview
+- Rule-based conversational responses.
+- Terminal mode and browser-based interface.
+- Python backend endpoint at `POST /chat`.
+- Input validation and useful error responses.
+- No third-party Python packages required.
 
-This chatbot is **Project 1** in the DecodeLabs AI curriculum. It introduces core concepts like:
+## Requirements
 
-- Conversational loop design
-- Input parsing and normalization
-- Rule-based (symbolic) AI logic
-- User experience through terminal interaction
+- Python 3.8 or newer.
+- A modern web browser.
 
----
+## Run the browser application
 
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Python 3.x installed on your machine
-- No external libraries required — uses only the Python standard library
-
-### Installation
-
-1. Clone or download this repository.
-2. Navigate to the project folder.
-3. Run the chatbot:
+Open a terminal in this folder (the folder containing `chatbot.py`) and run:
 
 ```bash
-python chatbot1.py
+python server.py
 ```
 
----
+Then open **http://127.0.0.1:8000** in your browser. Keep the terminal window open while using the chatbot. Press `Ctrl+C` to stop the server.
 
-## 💬 Usage
+## Run the terminal application
 
-Once the chatbot starts, type your message at the `You:` prompt and press Enter. The bot will respond instantly.
-
-**To end the conversation**, type any of the following:
-
-```
-bye | exit | quit | goodbye
+```bash
+python chatbot.py
 ```
 
-### Example Interaction
+## API
 
-```
-==================================================
-🤖 Welcome to DecodeLabs AI Chatbot!
-==================================================
-Hi! I'm your friendly AI assistant.
-Type 'bye', 'exit', or 'quit' to end our conversation.
+Send a JSON request to `POST /chat`:
 
-You: hello
-Bot: Hello! How can I help you today?
-
-You: tell me a joke
-Bot: Why did the AI go to school? To improve its learning algorithms! 😄
-
-You: bye
-Bot: Goodbye! Thanks for chatting with me. Have a great day! 👋
+```json
+{"message": "hello"}
 ```
 
----
+Example response:
 
-## 🧠 Supported Commands & Topics
-
-| Category        | Example Inputs                              |
-|-----------------|---------------------------------------------|
-| Greetings       | `hi`, `hello`, `hey`, `greetings`           |
-| Farewells       | `bye`, `exit`, `quit`, `goodbye`            |
-| How are you     | `how are you`, `how do you do`              |
-| About the bot   | `who are you`, `what can you do`, `help`    |
-| Time of day     | `good morning`, `good night`                |
-| Gratitude       | `thank you`, `thanks`                       |
-| Weather         | any message containing `weather`            |
-| Time            | any message containing `time`              |
-| DecodeLabs      | `decodelabs`, `decode labs`, `project`      |
-| Emotions        | `i am good`, `i am sad`, `fine`             |
-| Fun             | `tell me a joke`, `are you real`            |
-| Empty input     | *(blank)*                                   |
-
-For any unrecognized input, the bot gives a friendly fallback response and suggests typing `help`.
-
----
-
-## 🗂️ Project Structure
-
-```
-chatbot1.py      # Main chatbot script
-README.md        # Project documentation
+```json
+{"text": "Hello! How can I help you today? 😊", "end": false}
 ```
 
----
+The endpoint accepts messages up to 2,000 characters. Invalid JSON and malformed requests receive a client error response.
 
-## ⚙️ How It Works
+## Project structure
 
-1. The program enters a `while True` loop to keep the conversation going.
-2. User input is collected via `input()`, then normalized with `.strip().lower()` to handle variations in spacing and capitalization.
-3. A series of `if-elif-else` conditions match the input against known phrases and keywords.
-4. A matching response is printed to the terminal.
-5. The loop exits when the user types a farewell command.
+```
+aichatbot project/
+├── chatbot.py                 # Shared response engine and terminal interface
+├── server.py                  # Standard-library HTTP server
+├── decodelabs-chatbot.html    # Browser interface
+├── tests/
+│   └── test_chatbot.py        # Unit tests for response logic
+└── README.md
+```
 
----
+## Run with Docker
 
-## 🔭 Possible Improvements
+From this folder:
 
-- Add support for more topics and richer responses
-- Integrate a `datetime` module to answer real time/date questions
-- Use a dictionary or JSON file to store responses (easier to maintain)
-- Add fuzzy matching for typo tolerance
-- Upgrade to an NLP-based model (e.g. using `nltk` or `transformers`) for smarter replies
+```bash
+docker build -t decodelabs-chatbot .
+docker run --rm -p 8000:8000 decodelabs-chatbot
+```
 
----
+Open http://localhost:8000. The container listens on port 8000; the local Python server defaults to 127.0.0.1 outside Docker.
 
-## 👨‍💻 About DecodeLabs
+## Run tests
 
-DecodeLabs is a hands-on AI learning platform where you build real-world projects from the ground up. This chatbot is your first step into the world of AI development!
+```bash
+python -m unittest discover -s tests -v
+```
 
----
+## Limitations and next steps
 
-## 📄 License
-
-This project is intended for educational purposes as part of the DecodeLabs curriculum.
+This is an educational, rule-based chatbot, not a trained language model. It does not retain conversation history or retrieve live weather/time data. Future improvements could include fuzzy matching, persistent sessions, an optional language-model provider, and deployment behind a production web server.

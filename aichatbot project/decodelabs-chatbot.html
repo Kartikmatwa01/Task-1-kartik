@@ -568,28 +568,41 @@
   // ──────────────────────────────────────────────────────────────
   let firstMsg = true;
 
-  function sendMessage() {
+  async function sendMessage() {
     const text = inputEl.value.trim();
-    if (!text || inputEl.disabled) return;
+    if (!text || inputEl.disabled || sendBtn.disabled) return;
 
     appendMessage(text, 'user');
     inputEl.value = '';
+    sendBtn.disabled = true;
 
-    // Hide quick-reply chips after first real message
     if (firstMsg) {
       quickArea.style.display = 'none';
       firstMsg = false;
     }
 
     showTyping();
-    const delay = 450 + Math.random() * 550;
-
-    setTimeout(() => {
+    try {
+      const response = await fetch('/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text })
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'The server could not process your message.');
       removeTyping();
-      const res = getBotResponse(text);
-      appendMessage(res.text, 'bot');
-      if (res.end) setTimeout(lockInput, 400);
-    }, delay);
+      appendMessage(result.text, 'bot');
+      if (result.end) {
+        lockInput();
+        return;
+      }
+    } catch (error) {
+      removeTyping();
+      appendMessage('I could not reach the chatbot server. Please check that server.py is running and try again.', 'bot');
+      console.error(error);
+    } finally {
+      if (!inputEl.disabled) sendBtn.disabled = false;
+    }
   }
 
   function sendQuick(text) {
