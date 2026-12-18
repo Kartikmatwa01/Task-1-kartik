@@ -59,6 +59,17 @@ aichatbot project/
 └── README.md
 ```
 
+## Run with Docker
+
+From this folder:
+
+```bash
+docker build -t decodelabs-chatbot .
+docker run --rm -p 8000:8000 decodelabs-chatbot
+```
+
+Open http://localhost:8000. The container listens on port 8000; the local Python server defaults to 127.0.0.1 outside Docker.
+
 ## Run tests
 
 ```bash
